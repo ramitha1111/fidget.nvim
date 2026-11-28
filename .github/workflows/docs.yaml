@@ -12,10 +12,15 @@ on:
     - 'lua/**'
     - 'scripts/**'
 
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   docs:
     runs-on: ubuntu-latest
     name: Generate Fidget documentation
+    timeout-minutes: 5
     steps:
     - uses: actions/checkout@v4
 
